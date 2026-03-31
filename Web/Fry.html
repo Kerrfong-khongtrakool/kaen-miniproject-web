@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>KAEN - Fry Menu (Interactive)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #78716c; }
+        .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+        
+        /* ตัดมุมรูปภาพด้านบนให้เฉียงสลับฝั่ง */
+        .header-clip { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 85%); }
+
+        /* เอฟเฟค Smooth Transition */
+        .smooth-transition { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* สไตล์ Modal ดูรูป */
+        #imageModal.active { display: flex; opacity: 1; }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 md:p-10">
+
+    <div class="relative w-full max-w-[450px] md:max-w-[950px] min-h-[812px] bg-[#E5E0D8] shadow-2xl flex flex-col md:flex-row overflow-hidden md:rounded-3xl">
+        
+        <div class="relative h-[280px] md:h-auto md:w-1/2 bg-white header-clip md:clip-none overflow-hidden group/hero">
+            <img src="img/ของทอด3.png" class="w-full h-full object-cover brightness-75 group-hover/hero:scale-105 smooth-transition">
+            <div class="absolute inset-0 flex flex-col justify-center items-start pl-8 pt-10">
+                <p class="text-white text-3xl font-bold drop-shadow-lg">ของทอด</p>
+                <h1 class="text-[#B59461] text-8xl serif-italic leading-none -mt-4">Fry</h1>
+            </div>
+        </div>
+
+        <div class="flex-1 p-6 md:p-10 flex flex-col bg-[#FFFF]">
+            
+            <div class="space-y-6 pt-4">
+                
+                <div class="group relative flex items-center h-[90px] cursor-pointer" onclick="openModal('img/Fry/นางงามสองหน้า.jpg')">
+                    <div class="absolute right-0 w-24 h-24 rounded-full border-[3px] border-white shadow-xl overflow-hidden z-20 smooth-transition group-hover:rotate-6 group-hover:scale-110">
+                        <img src="img/Fry/นางงามสองหน้า.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="mr-12 w-full bg-[#BC9C6A] rounded-l-lg py-3 pl-6 pr-16 text-[#3D3321] shadow-lg smooth-transition group-hover:bg-[#a88a5b] group-hover:-translate-x-2">
+                        <h3 class="font-bold text-[17px] leading-tight text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">นางงามสองหน้า</h3>
+                        <p class="text-[11px] font-serif italic leading-tight text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">Prawn and Kai-weed cake</p>
+                        <span class="font-bold text-sm block mt-1 text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">290</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex items-center h-[90px] cursor-pointer flex-row-reverse" onclick="openModal('img/Fry/ปีกไก่ทอดฮา.jpg')">
+                    <div class="absolute left-0 w-24 h-24 rounded-full border-[3px] border-white shadow-xl overflow-hidden z-20 smooth-transition group-hover:-rotate-6 group-hover:scale-110">
+                        <img src="img/Fry/ปีกไก่ทอดฮา.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="ml-12 w-full bg-[#BC9C6A] rounded-r-lg py-3 pr-6 pl-16 text-right text-[#3D3321] shadow-lg smooth-transition group-hover:bg-[#a88a5b] group-hover:translate-x-2">
+                        <h3 class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] font-bold text-[17px] leading-tight">ปีกไก่ทอดฮา</h3>
+                        <p class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] text-[11px] font-serif italic leading-tight">Deep fried chicken wings</p>
+                        <span class="font-bold text-sm block mt-1 text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">190</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex items-center h-[90px] cursor-pointer" onclick="openModal('img/Fry/หมูทอดปลาร้าเค็ม.jpg')">
+                    <div class="absolute right-0 w-24 h-24 rounded-full border-[3px] border-white shadow-xl overflow-hidden z-20 smooth-transition group-hover:rotate-6 group-hover:scale-110">
+                        <img src="img/Fry/หมูทอดปลาร้าเค็ม.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="mr-12 w-full bg-[#BC9C6A] rounded-l-lg py-3 pl-6 pr-16 text-[#3D3321] shadow-lg smooth-transition group-hover:bg-[#a88a5b] group-hover:-translate-x-2">
+                        <h3 class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] font-bold text-[17px] leading-tight">หมูทอดปลาร้าเค็ม</h3>
+                        <p class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] text-[11px] font-serif italic leading-tight">Isan Humbagu</p>
+                        <span class="font-bold text-sm block mt-1 text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">250</span>
+                    </div>
+                </div>
+
+                <div class="group relative flex items-center h-[90px] cursor-pointer flex-row-reverse" onclick="openModal('img/Fry/ไข่เจียวแหนม.jpg')">
+                    <div class="absolute left-0 w-24 h-24 rounded-full border-[3px] border-white shadow-xl overflow-hidden z-20 smooth-transition group-hover:-rotate-6 group-hover:scale-110">
+                        <img src="img/Fry/ไข่เจียวแหนม.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <div class="ml-12 w-full bg-[#BC9C6A] rounded-r-lg py-3 pr-6 pl-16 text-right text-[#3D3321] shadow-lg smooth-transition group-hover:bg-[#a88a5b] group-hover:translate-x-2">
+                        <h3 class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] font-bold text-[17px] leading-tight text-sm md:text-base">ไข่เจียวแหนม APT</h3>
+                        <p class="text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] text-[10px] md:text-[11px] font-serif italic leading-tight">Thai style omelet with cured pork</p>
+                        <span class="font-bold text-sm block mt-1 text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)]">210</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-auto pt-8">
+                <div class="group/footer rounded-2xl overflow-hidden shadow-xl h-24 border-2 border-white cursor-pointer">
+                    <img src="img/ของทอด.jpeg" class="w-full h-full object-cover smooth-transition group-hover/footer:scale-110">
+                </div>
+                <div class="mt-4 text-center text-[9px] text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] opacity-90 font-medium">
+                    <p>ราคานี้ยังไม่รวม ภาษีมูลค่าเพิ่ม 7% และ ค่าบริการ 7%</p>
+                    <p class="uppercase text-[#000000] [text-shadow:_0_5px_8px_rgba(0,0,0,0.3)] opacity-90">Tax 7% and service charge 7% are excluded from the price</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="imageModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-[100] opacity-0 transition-opacity duration-300 cursor-pointer" onclick="closeModal()">
+        <img id="modalImg" src="" class="max-w-[90%] max-h-[85vh] rounded-2xl shadow-2xl scale-95 transition-transform duration-300 border border-white/10">
+        <div class="absolute top-5 right-5 text-white text-4xl">&times;</div>
+    </div>
+
+    <script>
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = imgSrc;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // ใช้ setTimeout เพื่อให้ animation ทำงานหลังจากแสดงผล
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modalImg.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modal.classList.remove('opacity-100');
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+    </script>
+</body>
+</html>

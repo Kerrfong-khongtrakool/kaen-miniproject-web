@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAEN | Digital Menu Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Prompt:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaen: {
+                            gold: '#b09a7a',
+                            dark: '#2b2b2b',
+                            sand: '#AA8D5C',
+                            cream: '#AA8D5C',
+                            accent: '#c99846'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Playfair Display"', 'serif'],
+                        body: ['Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; padding: 4rem 0; }
+        
+        .menu-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 0.75rem; transition: all 0.3s ease; }
+        .menu-row:hover { border-bottom-color: #c99846; transform: translateX(5px); }
+        
+        .dark-row { border-bottom-color: rgba(255,255,255,0.1); }
+        .dark-row:hover { border-bottom-color: #c99846; }
+        
+        /* สไตล์สำหรับกลุ่มวงกลมรูปภาพ - ปรับให้กระจายตัวมากขึ้น */
+        .collage-container { position: relative; width: 100%; aspect-ratio: 1/1; max-width: 550px; margin: 0 auto; }
+        .collage-img { position: absolute; border-radius: 9999px; overflow: hidden; border: 4px solid rgba(255,255,255,0.2); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); aspect-ratio: 1/1;}
+        .collage-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.70);object-position: center;}
+        .collage-img:hover { transform: scale(1.1) rotate(3deg); z-index: 50; border-color: #c99846; }
+
+        /* Accomplishments: จัดวางให้ไม่ชิดกันเกินไป */
+        .acc-img-1 { top: 2%; left: -2; width: 43%; height: 43%; z-index: 20; }
+        .acc-img-2 { top: 13%; right: -2%; width: 35%; height: 35%; z-index: 10; }
+        .acc-img-3 { top: 59%; left: 52.5%; transform: translate(-50%, -50%); width: 30%; height: 30%; z-index: 30; }
+        .acc-img-4 { bottom: -6%; left: 2.5%; width: 35%; height: 35%; z-index: 10; }
+        .acc-img-5 { bottom: -8%; right: -5%; width: 40%; height: 40%; z-index: 20; }
+
+        /* Beverage Collage Styles */
+        .bev-img-1 { top: 0; right: 0; width: 60%; height: 60%; z-index: 10; border-radius: 2rem; }
+        .bev-img-2 { bottom: 0; left: 0; width: 55%; height: 55%; z-index: 20; border-radius: 2rem; }
+
+        /* สไตล์สำหรับข้อความ Tax & Service Charge ท้ายหน้า */
+        .tax-note { margin-top: 3rem; text-align: center; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.6; opacity: 0.5; }
+    </style>
+</head>
+<body class="bg-kaen-cream font-body text-kaen-dark selection:bg-kaen-accent selection:text-white">
+
+    <section id="accomplishments" class="bg-kaen-sand text-white py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center w-full flex-grow">
+            
+            <div data-aos="fade-right" class="order-2 lg:order-1">
+                <h2 class="font-heading text-5xl md:text-6xl lg:text-8xl text-[#7D4C00] mb-2">Accomplishments</h2>
+                <p class="text-lg md:text-xl text-white mb-10 md:mb-12 uppercase tracking-widest font-light">แหนมเคียง</p>
+                <div class="space-y-6 md:space-y-8 max-w-lg">
+                   <div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Thai jasmine rice</h3><p class="text-xs md:text-sm text-black">ข้าวหอมมะลิต้นฤดู</p></div><span class="text-xl md:text-2xl font-heading">30</span></div>
+<div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Brown rice</h3><p class="text-xs md:text-sm text-black">ข้าวกล้องทับทิมชุมแพ</p></div><span class="text-xl md:text-2xl font-heading">30</span></div>
+<div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Brown sticky rice</h3><p class="text-xs md:text-sm text-black">ข้าวฮางไฟ</p></div><span class="text-xl md:text-2xl font-heading">40</span></div>
+<div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Rice waffle</h3><p class="text-xs md:text-sm text-black">ข้าวจี่วาฟเฟิล</p></div><span class="text-xl md:text-2xl font-heading">50</span></div>
+<div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Soft boiled egg with fish sauce</h3><p class="text-xs md:text-sm text-black">ไข่เป็ดทุ่งต้มยางมะตูม</p></div><span class="text-xl md:text-2xl font-heading">50</span></div>
+<div class="menu-row dark-row text-black"><div><h3 class="text-lg md:text-xl font-medium">Preserved duck egg</h3><p class="text-xs md:text-sm text-black">ไข่ดองน้ำปลาดี</p></div><span class="text-xl md:text-2xl font-heading">50</span></div>
+                </div>
+            </div>
+            
+            <div class="order-1 lg:order-2 flex justify-center items-center mt-10 lg:mt-0" data-aos="zoom-in">
+                <div class="collage-container">
+                    <div class="collage-img acc-img-1"><img src="Accompliments1.jpg"></div>
+                    <div class="collage-img acc-img-2"><img src="Accompliments3.jpg"></div>
+                    <div class="collage-img acc-img-3"><img src="Accompliments4.jpg"></div>
+                    <div class="collage-img acc-img-4"><img src="Accompliments5.jpg"></div>
+                    <div class="collage-img acc-img-5"><img src="Accompliments2.jpg"></div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full px-6" data-aos="fade-up">
+            <p class="tax-note text-white">ราคานี้ยังไม่รวม ภาษีมูลค่าเพิ่ม 7% และ ค่าบริการอีก 7%<br>Tax 7% and service charge 7% are excluded from the price</p>
+        </div>
+    </section>
+    <section id="dessert" class="bg-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 w-full flex-grow">
+            <div class="lg:col-span-6 order-2 lg:order-1" data-aos="fade-up">
+                <h2 class="font-heading text-6xl md:text-7xl text-kaen-dark mb-2">Dessert</h2>
+                <p class="text-lg md:text-xl text-[#7D4C00] mb-10 md:mb-12 uppercase tracking-widest font-light">ของหวาน</p>
+                <div class="space-y-6">
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Burned sugar coconut sorbet</h3><p class="text-xs md:text-sm text-black">ไอติมกาละแม กับ ต๊อกแบบไทย</p></div><span class="text-lg md:text-xl font-heading">150</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Seasonal fruit sorbet with fish sauce caramel</h3><p class="text-xs md:text-sm text-black">ไอติมบักนัดพริกเกลือ</p></div><span class="text-lg md:text-xl font-heading">120</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Coconut panna cotta served with seasonal fruit</h3><p class="text-xs md:text-sm text-black">พานาค็อตต้ากะทิ</p></div><span class="text-lg md:text-xl font-heading">130</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Banana croquette a la mode</h3><p class="text-xs md:text-sm text-black">ข้าวเม่าทอดกล้วยไข่</p></div><span class="text-lg md:text-xl font-heading">150</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Sticky date pudding and Homemade greek yoghurt</h3><p class="text-xs md:text-sm text-black">เค้กอินทผลัม</p></div><span class="text-lg md:text-xl font-heading">150</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Pumpkin Crème Brulee</h3><p class="text-xs md:text-sm text-black">เครมบรูเล่ สังขยาฟักทอง</p></div><span class="text-lg md:text-xl font-heading">150</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Charcoal dumpling with coconut filling</h3><p class="text-xs md:text-sm text-black">ขนมโคนิลกาล ไข่เค็ม</p></div><span class="text-lg md:text-xl font-heading">150</span></div>
+                </div>
+            </div>
+            <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center items-center mt-10 lg:mt-0" data-aos="zoom-in">
+                <div class="collage-container" style="max-width: 450px;">
+                    <div class="collage-img" style="top: 0; left: 0; width: 55%; height: 55%; z-index: 20; border-radius: 9999px;">
+                        <img src="Dessert1.jpg" alt="Ice cream dessert">
+                    </div>
+                    <div class="collage-img" style="top: -10%; right: -15%; width: 50%; height: 50%; z-index: 10; border-radius: 9999px;">
+                        <img src="Dessert2.jpg" alt="Coconut dessert">
+                    </div>
+                    <div class="collage-img" style="bottom: -10%; left: 45%; width: 60%; height: 60%; z-index: 30; border-radius: 9999px;">
+                        <img src="Dessert3.jpg" alt="dessert">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full px-6" data-aos="fade-up">
+            <p class="tax-note text-kaen-dark">ราคานี้ยังไม่รวม ภาษีมูลค่าเพิ่ม 7% และ ค่าบริการอีก 7%<br>Tax 7% and service charge 7% are excluded from the price</p>
+        </div>
+    </section>
+
+    <section id="beverage" class="bg-kaen-sand/10 py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center w-full flex-grow">
+            <div class="order-1 flex justify-center items-center" data-aos="zoom-out-right">
+                <div class="collage-container">
+                    <div class="collage-img bev-img-1"><img src="Beverage1.jpg"></div>
+                    <div class="collage-img bev-img-2 shadow-2xl"><img src="Beverage2.jpg"></div>
+                </div>
+            </div>
+            <div data-aos="fade-left" class="order-2">
+                <h2 class="font-heading text-6xl md:text-7xl text-[#7D4C00] mb-2">Beverage</h2>
+                <p class="text-lg md:text-xl text-white mb-10 md:mb-12 uppercase tracking-widest font-light">เครื่องดื่มทั่วไป</p>
+                <div class="space-y-6">
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Probiotic drink</h3><p class="text-xs md:text-sm text-black">เครื่องดื่มบำรุงลำใส้</p></div><span class="text-lg md:text-xl font-heading">90</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Water</h3><p class="text-xs md:text-sm text-black">น้ำเปล่า</p></div><span class="text-lg md:text-xl font-heading">30</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Still mineral water</h3><p class="text-xs md:text-sm text-black">นํ้าแร่ธรรมชาติ</p></div><span class="text-lg md:text-xl font-heading">70</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Sparking mineral water</h3><p class="text-xs md:text-sm text-black">น้ำแร่แบบมีฟอง</p></div><span class="text-lg md:text-xl font-heading">80</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Lime and honey soda</h3><p class="text-xs md:text-sm text-black">มะนาว น้ำผึ้ง โซดา</p></div><span class="text-lg md:text-xl font-heading">85</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Crafted cola</h3><p class="text-xs md:text-sm text-black">คร๊าฟโคล่า</p></div><span class="text-lg md:text-xl font-heading">85</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Lychee and rose iced tea</h3><p class="text-xs md:text-sm text-black">น้ำลิ้นจี่กุหลาบ</p></div><span class="text-lg md:text-xl font-heading">85</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-base md:text-lg font-medium">Signature mocktail</h3><p class="text-xs md:text-sm text-black">สาวขอนแก่น ยังบ่เคยมีแฟน (Virgin)</p></div><span class="text-lg md:text-xl font-heading">90</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="w-full px-6 mt-12 flex flex-col items-center text-center" data-aos="fade-up">
+            <div class="text-[10px] md:text-[11px] opacity-60 uppercase tracking-widest leading-relaxed text-kaen-dark mb-4">
+                <p>For further information about alcoholic beverage, please ask your service staff</p>
+                <p class="font-light mb-3">สอบถามพนักงานสำหรับเครื่องดื่มแอลกอฮอล์</p>
+                <p>Corkage charge 500 baht for a bottle</p>
+                <p class="font-light">ค่าเปิดขวด 500 บาทต่อขวด</p>
+            </div>
+            <p class="tax-note text-kaen-dark !mt-0">ราคานี้ยังไม่รวม ภาษีมูลค่าเพิ่ม 7% และ ค่าบริการอีก 7%<br>Tax 7% and service charge 7% are excluded from the price</p>
+        </div>
+    </section>
+
+    <section id="coffee" class="bg-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 w-full flex-grow">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16 mb-16 md:mb-20" data-aos="fade-down">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <div class="relative">
+                        <img src="Coffee Tea1.jpg" class="w-60 h-60 md:w-80 md:h-80 object-cover rounded-full border-8 border-kaen-cream shadow-2xl">
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3 text-center md:text-left">
+                    <h2 class="font-heading text-6xl md:text-8xl text-kaen-dark mb-4 tracking-tighter">Coffee <span class="text-kaen-gold">&</span> Tea</h2>
+                    <p class="text-lg md:text-xl text-[#7D4C00] mb-10 md:mb-12 uppercase tracking-widest font-light">ชา & กาแฟ</p>
+                    <div class="w-16 md:w-20 h-1 bg-kaen-gold mt-6 mx-auto md:mx-0"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 md:gap-x-20 gap-y-10" data-aos="fade-up">
+                <div class="space-y-8">
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">Espresso (Hot)</h3><p class="text-sm text-black">เอสเปรสโซ</p></div><span class="text-2xl font-heading">65</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">Espresso (Hot)</h3><p class="text-sm text-black">เอสเปรสโซ</p></div><span class="text-2xl font-heading">65</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">Americano (Hot/Cold)</h3><p class="text-sm text-black">อเมริกาโน่</p></div><span class="text-2xl font-heading">65</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">Cappuccino or Latte (Hot/Cold)</h3><p class="text-sm text-black">คาปูชิโน่ หรือ ลาเต้</p></div><span class="text-2xl font-heading">75</span></div>
+                </div>
+                <div class="space-y-8">
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">KAEN special tea blend - ROSE</h3><p class="text-sm text-black">ชาแก่น-สีกุหลาบ (Hot)</p></div><span class="text-2xl font-heading">80</span></div>
+                    <div class="menu-row dark-row text-black"><div><h3 class="text-xl font-medium">KAEN special tea blend - INDIGO</h3><p class="text-sm text-black">ชาแก่น-สีคราม (Hot)</p></div><span class="text-2xl font-heading">80</span></div>
+                </div>
+            </div>
+            <div class="mt-16 md:mt-20 flex justify-center gap-8 opacity-40 " data-aos="fade-up">
+                <img src="Coffee Tea2.jpg" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover">
+                <img src="Coffee Tea3.jpg" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover">
+            </div>
+        </div>
+        <div class="w-full px-6" data-aos="fade-up">
+            <p class="tax-note text-kaen-dark">ราคานี้ยังไม่รวม ภาษีมูลค่าเพิ่ม 7% และ ค่าบริการอีก 7%<br>Tax 7% and service charge 7% are excluded from the price</p>
+        </div>
+    </section>
+
+    <section id="about" class="bg-kaen-dark text-white text-center py-20">
+        <div class="absolute inset-0 opacity-10 scale-110 grayscale">
+            <img src="Kaen.jpg" class="w-full h-full object-cover">
+        </div>
+       <div class="relative z-10 max-w-4xl mx-auto px-6 py-12 flex items-center justify-center min-h-[40vh]" data-aos="zoom-in">
+    <h1 class="font-heading text-8xl md:text-[14rem] leading-none tracking-[0.2em] text-center">
+        KAEN
+    </h1>
+</div>
+            <p class="text-xl md:text-3xl leading-relaxed font-light mb-16 italic opacity-90">
+           การรังสรรค์เมนูอาหารของเชฟพร้อมกับบรรยากาศที่เป็นกันเองเหมือนทานข้าวบ้านเพื่อน พบกันที่ I KAEN </p>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <div class="relative z-10 flex flex-col md:flex-row gap-y-8 md:gap-y-0 md:gap-x-4 text-sm uppercase tracking-[0.3em] pt-12 border-t border-white/10 max-w-5xl mx-auto">
+
+    <!-- Facebook -->
+    <div class="flex-1 flex justify-center">
+        <a href="https://www.facebook.com/kaendining" target="_blank"
+           class="flex items-center gap-3 px-4 text-center whitespace-nowrap hover:text-blue-500 hover:scale-110 transition duration-300">
+            <i class="fab fa-facebook-f text-xl"></i>
+            <span>แก่น | KAEN</span>
+        </a>
+    </div>
+
+    <!-- Instagram -->
+    <div class="flex-1 flex justify-center">
+        <a href="https://www.instagram.com/kaen_dining" target="_blank"
+           class="flex items-center gap-3 px-4 text-center whitespace-nowrap hover:text-pink-500 hover:scale-110 transition duration-300">
+            <i class="fab fa-instagram text-xl"></i>
+            <span>แก่น | KAEN</span>
+        </a>
+    </div>
+
+    <!-- Phone -->
+    <div class="flex-1 flex justify-center">
+        <a href="tel:0839128659"
+           class="flex items-center gap-3 px-4 text-center whitespace-nowrap hover:text-green-400 hover:scale-110 transition duration-300">
+            <i class="fas fa-phone text-xl"></i>
+            <span>083-912-8659</span>
+        </a>
+    </div>
+
+    <!-- Time -->
+    <div class="flex-1 flex justify-center">
+        <div class="flex items-center gap-3 px-4 text-center whitespace-nowrap hover:text-kaen-accent hover:scale-110 transition duration-300">
+            <i class="fas fa-clock text-xl"></i>
+            <span>11:00 AM - 10:00 PM</span>
+        </div>
+    </div>
+
+</div>
+        </div>
+            <p class="mt-20 text-[9px] opacity-20 tracking-[1.5em] uppercase">Khon Kaen • Thailand</p>
+        </div>
+    </section>
+
+    <script>
+        AOS.init({ duration: 1200, once: false, mirror: true });
+    </script>
+</body>
+</html>
